@@ -139,11 +139,11 @@ module.exports = {
 
 * `loaders`: 项目需要使用的额外的`loader`(loader相关的内容可以查看[webpack的文档](https://webpack.github.io/docs/loaders.html))，这些`loader`不在`hiipack`原生支持的范围之内。**原生支持的不需要在这里配置**。
 
-* `其他`， coming soon...
+* `其他`: coming soon...
 
 具体使用例子:
 
-```
+```javascript
 loaders: {
     // 只在`dev`环境下（`hii pack`）使用
     'dev': [
