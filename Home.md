@@ -143,6 +143,7 @@ module.exports = {
 
 具体使用例子:
 
+```
 loaders: {
     // 只在`dev`环境下（`hii pack`）使用
     'dev': [
@@ -153,3 +154,4 @@ loaders: {
         { test: /\.(mustache|html)$/, loader: 'mustache' }}
     ]
 }
+```
