@@ -137,7 +137,9 @@ module.exports = {
 
 #### 更多配置
 
-除了上面的基本配置之外，`hiipack`还支持一些额外的配置来实现一些其他的特性，比如`loaders`可以添加处理其他类型文件的能力，而不需要更新`hiipack`本身。一个具体的场景：`hiipack`默认不支持`mustache`模板的编译，而我们要在项目中使用`mustache`, 我们可以自己配置`mustache-loader`来支持，**而且我们不需要在前端项目中安装`mustache-loader`, 也不需要更新`hiipack`**, 只要配置了`loaders`, `hiipack`内部会自动安装相应的内容。
+除了上面的基本配置之外，`hiipack`还支持一些额外的配置来实现一些其他的特性，比如`loaders`可以添加处理其他类型文件的能力，而不需要更新`hiipack`本身。
+
+一个具体的场景：`hiipack`默认不支持`mustache`模板的编译，而我们要在项目中使用`mustache`, 我们可以自己配置`mustache-loader`来支持，**而且我们不需要在前端项目中安装`mustache-loader`, 也不需要更新`hiipack`**, 只要配置了`loaders`, `hiipack`内部会自动安装相应的内容。
 
 更多配置包括:
 
