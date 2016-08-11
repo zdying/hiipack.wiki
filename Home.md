@@ -1,0 +1,155 @@
+# hiipack
+
+hiipack是一个基于webpack的前端开发工具，具有本地服务、打包、压缩、调试、代码上传的功能，同时本地开发服务支持多个工程。
+
+## 安装
+
+    npm install -g hiipack
+
+如果要使用最新版本（可能不稳定），可以选择从github直接安装，`npm install -g zdying/hiipack`。
+
+## 使用帮助
+
+`hiipack`安装完成后，系统中会增加`hiipack`命令和`hii`命令，两个一样，后者更简短。可以执行`hiipack`或者`hii`, 如果能看到版本号和邮箱信息，表示安装成功。
+
+`hii -h`或者`hii --help`可以查看帮助信息。
+
+## 如何开始
+
+### 初始化一个工程 - `hii init <project-name>`
+
+**`hii init project-name`**会默认初始化一个项目模板，可以通过参数`-t`或者`--type`指定项目类型，可选值：
+
+* `empty`: 空项目
+* `es6`: 使用ECMAScript 2015的项目
+* `react`: 使用`react`的项目
+* `react-redux`: 使用`react`和`redux`的项目
+* `normal`: 普通项目， **默认为`normal`**
+
+### 启动本地服务 - `hii start`
+
+假设项目目录为`/Users/user-name/workspace/todo`, 初始化`todo`后，进入到上一级目录`/Users/user-name/workspace/`, 执行：
+
+    `hii start`
+
+默认端口是`8800`, 如果要自己指定端口，可以使用参数`-p <port>`或者`--port <port>`, 比如:
+
+    `hii start -p 9876`
+
+如果要打开浏览器，可以使用参数`-o`或者`--open`, 比如:
+
+    `hii start -p 9876 -o`
+
+### 打包代码 - `hii pack`
+
+打包的代码，会根据配置文件，把文件打包到一起，但是不压缩混淆代码，打包的文件会添加版本号`@dev`。
+
+打包后的代码位于**`project/dev/`**中。
+
+### 打包压缩代码 - `hii min`
+
+构建线上环境的代码，代码会被打包到一起并且压缩，添加版本号`@md5_hash`。
+
+打包后的代码位于**`project/prd/`**中。
+
+### 上传代码到远程服务器 - `hii sync`
+
+把当前目录的代码上传到服务器，要上传的内容和服务器用户、IP、目录等配置，在项目根目录的`dev.json`中, 配置例子: 
+
+```json
+{
+  "source": "./",
+  "server": "192.168.100.200",
+  "path": "/path/to/your/project/",
+  "exclude": [".git", ".DS_Store", "node_modules", "prd", "loc", "dll"]
+}
+```
+
+
+## 项目配置
+
+配置文件为项目更目录的`config.js`,
+
+### 基本配置
+
+基本配置包括: 
+
+* `library`: 需要单独打包的模块, 这些模块打包到单独的模块, 便于浏览器缓存
+* `entry`: 具体的业务代码入口文件
+* `alias`: 模块目录别名，可以简化模块引入的路径，避免复杂的相对路径
+* `statics`: 静态文件，静态文件不会被处理，直接复制到编译后的目录中
+
+具体使用例子：
+
+```javascript
+module.exports = {
+    /**
+     * 需要单独打包的第三方库
+     * 例如: {lib: ['react', 'react-dom']}
+     * 会把'react'和'react-dom'打包到lib.js
+     */
+    library: {
+        lib: ['react', 'react-dom', 'redux', 'react-redux', 'react-cookie']
+    },
+    /**
+     * 业务代码入口
+     */
+    entry: {
+        home : "src/home/index",
+        detail : "src/detail/index"
+    },
+    /**
+     * 别名, 避免在代码中出现很长的相对路径
+     */
+    alias: {
+        'root': 'src',
+        'list': 'src/list',
+        'lib': 'src/lib',
+        'detail': 'src/detail'
+    },
+    /**
+     * 不需要处理的静态文件, 直接复制, statics可以是数组，
+     * 下面的配置会把`src/static`下面的所有文件，直接复制到： `最终编译后根目录/static`下面
+     */
+    statics: {
+        from: 'src/static',
+        to: 'static'
+    }
+    /**
+     * 数组
+     */
+    /* statics: [
+         {
+            from: 'src/static',
+            to: 'static'
+         },
+         {
+            from: 'src/static1',
+            to: 'static1'
+         }
+    ] */
+};
+```
+
+### 更多配置
+
+除了上面的基本配置之外，`hiipack`还支持一些额外的配置来实现一些其他的特性，比如`loaders`可以添加处理其他类型文件的能力，而不需要更新`hiipack`本身。一个具体的场景：`hiipack`默认不支持`mustache`模板的编译，而我们要在项目中使用`mustache`, 我们可以自己配置`mustache-loader`来支持，**而且我们不需要在前端项目中安装`mustache-loader`, 也不需要更新`hiipack`**, 只要配置了`loaders`, `hiipack`内部会自动安装相应的内容。
+
+更多配置包括:
+
+* `loaders`: 项目需要使用的额外的`loader`(loader相关的内容可以查看[webpack的文档](https://webpack.github.io/docs/loaders.html))，这些`loader`不在`hiipack`原生支持的范围之内。**原生支持的不需要在这里配置**。
+
+* `其他`， coming soon...
+
+具体使用例子:
+
+loaders: {
+    // 只在`dev`环境下（`hii pack`）使用
+    'dev': [
+        { test: /\.(mustache|html)$/, loader: 'mustache' }
+    ],
+    // 所有环境下（`hii start`/`hii pack`/`hii min`）使用
+    '*': [
+        { test: /\.(mustache|html)$/, loader: 'mustache' }}
+    ]
+}
