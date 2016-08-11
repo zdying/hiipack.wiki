@@ -1,22 +1,26 @@
-# hiipack
+# hiipack 使用说明
+
+## hiipack
 
 hiipack是一个基于webpack的前端开发工具，具有本地服务、打包、压缩、调试、代码上传的功能，同时本地开发服务支持多个工程。
 
-## 安装
+### 安装
 
     npm install -g hiipack
 
-如果要使用最新版本（可能不稳定），可以选择从github直接安装，`npm install -g zdying/hiipack`。
+如果要使用最新版本（可能不稳定），可以选择从github直接安装: 
+   
+    npm install -g zdying/hiipack
 
-## 使用帮助
+### 使用帮助
 
 `hiipack`安装完成后，系统中会增加`hiipack`命令和`hii`命令，两个一样，后者更简短。可以执行`hiipack`或者`hii`, 如果能看到版本号和邮箱信息，表示安装成功。
 
 `hii -h`或者`hii --help`可以查看帮助信息。
 
-## 如何开始
+### 如何开始
 
-### 初始化一个工程 - `hii init <project-name>`
+#### 初始化一个工程 - `hii init <project-name>`
 
 **`hii init project-name`**会默认初始化一个项目模板，可以通过参数`-t`或者`--type`指定项目类型，可选值：
 
@@ -26,7 +30,7 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 * `react-redux`: 使用`react`和`redux`的项目
 * `normal`: 普通项目， **默认为`normal`**
 
-### 启动本地服务 - `hii start`
+#### 启动本地服务 - `hii start`
 
 假设项目目录为`/Users/user-name/workspace/todo`, 初始化`todo`后，进入到上一级目录`/Users/user-name/workspace/`, 执行：
 
@@ -40,19 +44,19 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 
     `hii start -p 9876 -o`
 
-### 打包代码 - `hii pack`
+#### 打包代码 - `hii pack`
 
 打包的代码，会根据配置文件，把文件打包到一起，但是不压缩混淆代码，打包的文件会添加版本号`@dev`。
 
 打包后的代码位于**`project/dev/`**中。
 
-### 打包压缩代码 - `hii min`
+#### 打包压缩代码 - `hii min`
 
 构建线上环境的代码，代码会被打包到一起并且压缩，添加版本号`@md5_hash`。
 
 打包后的代码位于**`project/prd/`**中。
 
-### 上传代码到远程服务器 - `hii sync`
+#### 上传代码到远程服务器 - `hii sync`
 
 把当前目录的代码上传到服务器，要上传的内容和服务器用户、IP、目录等配置，在项目根目录的`dev.json`中, 配置例子: 
 
@@ -66,11 +70,11 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 ```
 
 
-## 项目配置
+### 项目配置
 
 配置文件为项目更目录的`config.js`,
 
-### 基本配置
+#### 基本配置
 
 基本配置包括: 
 
@@ -131,7 +135,7 @@ module.exports = {
 };
 ```
 
-### 更多配置
+#### 更多配置
 
 除了上面的基本配置之外，`hiipack`还支持一些额外的配置来实现一些其他的特性，比如`loaders`可以添加处理其他类型文件的能力，而不需要更新`hiipack`本身。一个具体的场景：`hiipack`默认不支持`mustache`模板的编译，而我们要在项目中使用`mustache`, 我们可以自己配置`mustache-loader`来支持，**而且我们不需要在前端项目中安装`mustache-loader`, 也不需要更新`hiipack`**, 只要配置了`loaders`, `hiipack`内部会自动安装相应的内容。
 
