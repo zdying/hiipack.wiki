@@ -1,0 +1,1 @@
+安装: `npm install -g hiipack`
