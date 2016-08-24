@@ -8,7 +8,9 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 
 如果要使用最新版本（可能不稳定），可以选择从github直接安装: 
    
-    npm install -g zdying/hiipack
+    npm install -g https://github.com/zdying/hiipack#branch-name
+
+注意替换`branch-name`
 
 ### 使用帮助
 
@@ -27,10 +29,11 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 * `react`: 使用`react`的项目
 * `react-redux`: 使用`react`和`redux`的项目
 * `normal`: 普通项目， **默认为`normal`**
+* `vue`: Vue.js项目(**hiipack本身不支持vue模板编译，但是简单配置就可以了**)
 
 #### 启动本地服务 - `hii start`
 
-假设项目目录为`/Users/user-name/workspace/todo`, 初始化`todo`后，进入到上一级目录`/Users/user-name/workspace/`, 执行：
+假设项目目录为`/Users/user-name/workspace/todo`, 初始化`todo`后，进入到**上一级目录**`/Users/user-name/workspace/`, 执行：
 
     `hii start`
 
@@ -41,6 +44,10 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 如果要打开浏览器，可以使用参数`-o`或者`--open`, 比如:
 
     `hii start -p 9876 -o`
+
+默认情况下只显示`access`和`info`日志，不会显示调试信息，如果要现实可以使用参数`-d`或者`--debug`, 比如:
+
+   `hii start -p 9876 -o -d`
 
 #### 打包代码 - `hii pack`
 
@@ -70,7 +77,7 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 
 ### 项目配置
 
-配置文件为项目更目录的`config.js`,
+配置文件为项目更目录的`hii.config.js`,
 
 #### 基本配置
 
@@ -80,6 +87,7 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 * `entry`: 具体的业务代码入口文件
 * `alias`: 模块目录别名，可以简化模块引入的路径，避免复杂的相对路径
 * `statics`: 静态文件，静态文件不会被处理，直接复制到编译后的目录中
+* `autotest`: 自动化测试相关配置(这里配置的依赖也不需要自己安装，hiipack会自动安装), 目前只支持`mocha`
 
 具体使用例子：
 
@@ -129,7 +137,15 @@ module.exports = {
             from: 'src/static1',
             to: 'static1'
          }
-    ] */
+    ] */,
+    /**
+     * 自动化测试框架配置
+     */
+    autoTest: {
+        framework: 'mocha',
+        // assertion: 'expect'
+        assertion: ['expect', 'assert']
+    }
 };
 ```
 
@@ -155,7 +171,13 @@ loaders: {
     ],
     // 所有环境下（`hii start`/`hii pack`/`hii min`）使用
     '*': [
-        { test: /\.(mustache|html)$/, loader: 'mustache' }}
+        { test: /\.(mustache|html)$/, loader: 'mustache' }},
+        {
+            'markdown-loader': function(markdownLoader, markdownLoaderPath){
+                return { test: /\.(markdown|md)$/, loader: 'html!markdown' }
+            }
+            'other-loader': { test: /\.md$/, loader: 'html!ohter' }
+        }
     ]
 }
 ```
