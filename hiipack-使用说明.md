@@ -92,6 +92,7 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 具体使用例子：
 
 ```javascript
+// hii.config.js
 module.exports = {
     /**
      * 需要单独打包的第三方库
@@ -159,25 +160,35 @@ module.exports = {
 
 * `loaders`: 项目需要使用的额外的`loader`(loader相关的内容可以查看[webpack的文档](https://webpack.github.io/docs/loaders.html))，这些`loader`不在`hiipack`原生支持的范围之内。**原生支持的不需要在这里配置**。
 
-* `其他`: coming soon...
+* `其他`: 其他的`plugin`或者`loader`需要的配置，直接写到`hii.config.js`中
 
 具体使用例子:
 
 ```javascript
-loaders: {
-    // 只在`dev`环境下（`hii pack`）使用
-    'dev': [
-        { test: /\.(mustache|html)$/, loader: 'mustache' }
-    ],
-    // 所有环境下（`hii start`/`hii pack`/`hii min`）使用
-    '*': [
-        { test: /\.(mustache|html)$/, loader: 'mustache' }},
-        {
-            'markdown-loader': function(markdownLoader, markdownLoaderPath){
-                return { test: /\.(markdown|md)$/, loader: 'html!markdown' }
+// hii.config.js
+module.exports = {
+    //...
+    loaders: {
+        // 只在`dev`环境下（`hii pack`）使用
+        'dev': [
+            { test: /\.(mustache|html)$/, loader: 'mustache' }
+        ],
+        // 所有环境下（`hii start`/`hii pack`/`hii min`）使用
+        '*': [
+            { test: /\.(mustache|html)$/, loader: 'mustache' }},
+            {
+                'markdown-loader': function(markdownLoader, markdownLoaderPath){
+                    return { test: /\.(markdown|md)$/, loader: 'html!markdown' }
+                }
+                'other-loader': { test: /\.md$/, loader: 'html!ohter' }
             }
-            'other-loader': { test: /\.md$/, loader: 'html!ohter' }
+        ]
+    },
+    vue: {
+        loaders: {
+            js: 'babel-loader?presets[]=' + __hiipack__.resolve('babel-preset-es2015-loose')
+              + '&plugins[]=' + __hiipack__.resolve('babel-plugin-transform-runtime') + '&comments=false'
         }
-    ]
+    }
 }
 ```
