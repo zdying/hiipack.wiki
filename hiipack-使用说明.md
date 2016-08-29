@@ -84,6 +84,7 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 基本配置包括: 
 
 * `library`: 需要单独打包的模块, 这些模块打包到单独的模块, 便于浏览器缓存
+* `babel`: `babel`相关配置
 * `entry`: 具体的业务代码入口文件
 * `alias`: 模块目录别名，可以简化模块引入的路径，避免复杂的相对路径
 * `statics`: 静态文件，静态文件不会被处理，直接复制到编译后的目录中
@@ -102,6 +103,15 @@ module.exports = {
     library: {
         lib: ['react', 'react-dom', 'redux', 'react-redux', 'react-cookie']
     },
+    /**
+     * 配置babel相关东西
+     */
+    babel: {
+        plugins: null,
+        presets: ['babel-preset-react', 'babel-preset-es2015-loose'],
+        include: null,
+        exclude: null
+    }
     /**
      * 业务代码入口
      */
