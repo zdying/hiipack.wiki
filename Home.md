@@ -1,1 +1,3 @@
-Welcome to the hiipack wiki!
+# 基本配置
+
+# URL代理转发
