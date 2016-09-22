@@ -80,11 +80,26 @@ hiipack是一个基于webpack的前端开发工具，具有本地服务、打包
 
 启动代理服务后，hiipack回去解析功能里面的`rewrite`文件，根据里面的配置规则转发请求。
 
-### 项目配置
+### 项目配置文件
 
-配置文件为项目更目录的`hii.config.js`,
+配置文件为项目根目录的`hii.config.js`/`hii.config.development.js`/`hii.config.beta.js`/`hii.config.production.js`。
+第一个为-`基本配置文件`，后面为不同环境（*开发环境*/*beta测试环境*/*生产环境*)对应的配置文件－`环境配置文件`，`环境配置文件`会跟`基本配置文件`合并, **`环境配置文件`中的字段直接覆盖`基本配置文件`中的字段**。
 
-#### 基本配置
+* `hii.config.js`: 基本配置文件
+* `hii.config.development.js`: 本地开发环境采用的配置，`hii start`启动服务后使用
+* `hii.config.beta.js`: 打包beta环境代码采用的配置，`hii pack`时使用
+* `hii.config.production.js`: 打包prod环境代码采用的配置，`hii min`时使用
+
+### 配置字段
+
+配置字段分为三类: 
+
+`内置配置`: `hiipack`内置的一些配置
+`基础配置`: `webpack`所需要的一些配置
+`扩展配置`: 需要扩展的一些配置，这些配置字段不覆盖`内置配置`，而是合并（**只有对象或者数组类型的配置才合并，其他基本类型字段还是覆盖**
+`自定义配置`: 用户自定义插件或者其他的一些配置
+
+#### 基础配置
 
 基本配置包括: 
 
@@ -165,7 +180,7 @@ module.exports = {
 };
 ```
 
-#### 更多配置
+#### 扩展配置
 
 除了上面的基本配置之外，`hiipack`还支持一些额外的配置来实现一些其他的特性，比如`loaders`可以添加处理其他类型文件的能力，而不需要更新`hiipack`本身。
 
@@ -183,38 +198,48 @@ module.exports = {
 // hii.config.js
 module.exports = {
     //...
-    loaders: [
-        { test: /\.(mustache|html)$/, loader: 'mustache' }},
-        {
-            'markdown-loader': function(markdownLoader, markdownLoaderPath){
-                return { test: /\.(markdown|md)$/, loader: 'html!markdown' }
-            }
-            'other-loader': { test: /\.md$/, loader: 'html!ohter' }
-        }
-    ],
-    plugins: [
-        function(){
+    extend: {
+        module: {
+            loaders: [{
+                test: /\.(mustache|html)$/,
+                loader: 'mustache'
+            },
+            {
+                'markdown-loader': function(markdownLoader, markdownLoaderPath) {
+                    return {
+                        test: /\.(markdown|md)$/,
+                        loader: 'html!markdown'
+                    }
+                }
+                'other-loader': {
+                    test: /\.md$/,
+                    loader: 'html!ohter'
+                }
+            }]
+        },
+        plugins: [
+
+        function() {
             console.log('custom plugin 1');
         },
         {
-           'date-format': function(dateFormat, pkgPath){
+            'date-format': function(dateFormat, pkgPath) {
                 console.log('callback2: data-format,', dateFormat, pkgPath);
-                return function(){
+                return function() {
                     console.log('custom plugin 2, date =>', dateFormat('yyyy-MM/dd hh||mm//ss.SSS', new Date()));
                 }
             },
-            'underscore float-math': function(_, math, _path, mathPath){
+            'underscore float-math': function(_, math, _path, mathPath) {
                 console.log('callback3: data-utils,', _, math, _path, mathPath);
-                return function(){
+                return function() {
                     console.log('custom plugin 3', 0.3 - 0.2, math.sub(0.3, 0.2), _.isEmpty([1, 2, 3]), _path, mathPath);
                 }
             }
-        }
-    ],
+        }],
+    },
     vue: {
         loaders: {
-            js: 'babel-loader?presets[]=' + __hiipack__.resolve('babel-preset-es2015-loose')
-              + '&plugins[]=' + __hiipack__.resolve('babel-plugin-transform-runtime') + '&comments=false'
+            js: 'babel-loader?presets[]=' + __hiipack__.resolve('babel-preset-es2015-loose') + '&plugins[]=' + __hiipack__.resolve('babel-plugin-transform-runtime') + '&comments=false'
         }
     }
 }
