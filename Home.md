@@ -1,3 +1,1 @@
-# 基本配置
-
-# URL代理转发
+文档地址：[https://zdying.gitbooks.io/hiipack_doc/content/](https://zdying.gitbooks.io/hiipack_doc/content/)
